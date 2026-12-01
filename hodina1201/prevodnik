@@ -1,0 +1,65 @@
+def cifra_na_znak(hodnota):
+    """Převede zbytek po dělení (0-15) na textový znak nebo písmeno (A-F)."""
+    if hodnota >= 0 and hodnota <= 9:
+        return str(hodnota)
+    elif hodnota == 10:
+        return "A"
+    elif hodnota == 11:
+        return "B"
+    elif hodnota == 12:
+        return "C"
+    elif hodnota == 13:
+        return "D"
+    elif hodnota == 14:
+        return "E"
+    elif hodnota == 15:
+        return "F"
+    else:
+        return ""
+
+
+def preved_soustavu(cislo, zaklad):
+    """Převede nezáporné celé číslo do zadaného základu (2, 8, 10 nebo 16)."""
+    
+    if cislo < 0:
+        return None
+    
+    if zaklad != 2 and zaklad != 8 and zaklad != 10 and zaklad != 16:
+        return None
+    
+    if cislo == 0:
+        return "0"
+    
+    vysledek = ""
+    aktualni_cislo = cislo
+    
+    while aktualni_cislo > 0:
+        zbytek = aktualni_cislo % zaklad
+        znak = cifra_na_znak(zbytek)
+        vysledek = znak + vysledek
+        aktualni_cislo = aktualni_cislo // zaklad
+        
+    return vysledek
+
+
+print("DEC\tBIN (2)\tOKT (8)\tHEX (16)")
+print("-" * 35)
+
+cislo = 0
+while cislo <= 16:
+    dec_str = str(cislo)
+    bin_str = preved_soustavu(cislo, 2)
+    okt_str = preved_soustavu(cislo, 8)
+    hex_str = preved_soustavu(cislo, 16)
+    
+    print(dec_str + "\t" + bin_str + "\t" + okt_str + "\t" + hex_str)
+    
+    cislo = cislo + 1
+
+print("-" * 35)
+
+test_zaporne = preved_soustavu(-5, 2)
+test_zaklad = preved_soustavu(10, 5)
+
+print("Test neplatného čísla (-5):", test_zaporne)
+print("Test neplatného základu (základ 5):", test_zaklad)
